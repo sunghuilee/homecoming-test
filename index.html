@@ -137,7 +137,6 @@
     <form id="gform" method="POST" target="gf" action="https://docs.google.com/forms/d/e/1FAIpQLSfsABovfKIkQrmYtzBoK7Hmj0VtLrdVRMTRM7PADf0oZlq2tA/formResponse" style="display:none">
       <input type="hidden" name="entry.703158390" id="f_name">
       <input type="hidden" name="entry.1181354358" id="f_result">
-      <input type="hidden" name="submit" value="Submit">
     </form>
     <div class="small">20:30 소그룹 레크 · 같은 툴끼리 모입니다</div>
   </section>
@@ -257,7 +256,7 @@ function result(){
   $('rshow').textContent = who+' · '+c.name;
   $('rwho').textContent = who;
   // 구글폼 자동 기록 (한 번만)
-  if(!window.__sent){ window.__sent=true; $('f_name').value=who; $('f_result').value=c.name; $('gform').submit();
+  if(!window.__sent){ window.__sent=true; $('f_name').value=who; $('f_result').value=c.name; try{ HTMLFormElement.prototype.submit.call($('gform')); }catch(e){ console.log(e); }
     setTimeout(()=>{ $('sent').innerHTML='&gt; 결과 기록 완료 ✓'; }, 1500); }
   $('rtool').textContent = c.en;
   const s = $('rscores'); s.innerHTML='';
