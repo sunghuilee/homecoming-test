@@ -106,7 +106,6 @@
     </div>
     <label class="lbl" for="name" style="display:block;margin:18px 0 8px">Name</label>
     <input id="name" class="inp" type="text" placeholder="이름을 입력하세요" autocomplete="off" maxlength="12">
-    <p style="font-size:12.5px;margin-top:10px">테스트 후 결과 화면을 접수대에 보여주세요.</p>
     <div class="foot"><button class="btn primary" onclick="start()">&gt; START<span class="cursor"></span></button></div>
   </section>
 
@@ -131,7 +130,7 @@
       <div class="no"><span class="lbl">Tool</span><div class="v" id="rtool"></div></div>
       <div class="ok">ACCESS<br>GRANTED<span class="cursor"></span></div>
     </div>
-    <div class="show"><div class="s">접수대에 보여주세요</div><div class="n" id="rshow"></div></div>
+    <div class="show"><div class="s">RESULT</div><div class="n" id="rshow"></div></div>
     <div class="small" id="sent" style="margin:0 0 12px">&gt; 결과 기록 중<span class="cursor"></span></div>
     <iframe name="gf" id="gf" style="display:none" title="submit"></iframe>
     <form id="gform" method="POST" target="gf" action="https://docs.google.com/forms/d/e/1FAIpQLSfsABovfKIkQrmYtzBoK7Hmj0VtLrdVRMTRM7PADf0oZlq2tA/formResponse" style="display:none">
@@ -146,27 +145,27 @@
 const C = {
   figma:{ name:'피그마', en:'FIGMA', code:'FG', tag:'지금의 반장',
     quote:'"저장이요? 그게 뭐죠?"',
-    desc:'넌 팀의 반장. 다 같이 한 파일에서 일하는 게 편하고, 여행도 공유 문서로 짠다. 코멘트 달리는 게 좋고 새 기능은 다 써본다. 그래서 네 파일이 가끔 상담소가 된다.',
+    desc:'당신은 팀의 반장입니다. 다 같이 한 파일에서 일하는 게 편하고, 여행도 공유 문서로 짭니다. 코멘트 달리는 게 좋고 새 기능은 다 써봅니다. 그래서 당신의 파일이 가끔 상담소가 됩니다.',
     match:'캔바 (함께 하면 뭐든 나온다) / 티격태격: 종이와 펜 ("그거 공유가 안 되잖아요")',
     mission:'종이와 펜에게 "요즘도 손으로 그리세요?" 물어보기' },
   ps:{ name:'포토샵', en:'PHOTOSHOP', code:'PS', tag:'옛날의 왕',
     quote:'"너희 다 내 손에서 나왔어"',
-    desc:'넌 못 하는 게 없다. 조금 무거울 뿐. 가던 카페, 쓰던 가방, 검증된 방식. 누구나 네 언어를 알아서 팀의 공용어가 된다. 레이어는 300개.',
+    desc:'당신은 못 하는 게 없습니다. 조금 무거울 뿐. 가던 카페, 쓰던 가방, 검증된 방식. 누구나 당신의 언어를 알아서 팀의 공용어가 됩니다. 레이어는 300개.',
     match:'종이와 펜 (고전은 고전을 알아본다) / 티격태격: AI ("그걸 왜 1초 만에…")',
     mission:'AI에게 "그거 진짜 쓸 만해요?" 물어보기' },
   ai:{ name:'AI', en:'GENERATIVE AI', code:'AI', tag:'미래의 신입',
     quote:'"일단 10안 뽑아봤어요"',
-    desc:'넌 생각보다 손이 빠르다. 답장도 빠르고 이모지도 많다. 새로 생긴 데는 일단 가본다. 뭐든 먼저 만들어 보여주고 반응 보고 고친다. 다만 가끔 손가락이 여섯 개다.',
+    desc:'당신은 생각보다 손이 빠릅니다. 답장도 빠르고 이모지도 많습니다. 새로 생긴 데는 일단 가봅니다. 뭐든 먼저 만들어 보여주고 반응 보고 고칩니다. 다만 가끔 손가락이 여섯 개입니다.',
     match:'피그마 (둘이 모이면 하루 만에 서비스가 나온다) / 티격태격: 종이와 펜 ("그게 디자인이야?")',
     mission:'포토샵에게 "제일 오래 걸린 작업이 뭐였어요?" 물어보기' },
   canva:{ name:'캔바', en:'CANVA', code:'CV', tag:'모두의 친구',
     quote:'"이거 3분이면 돼요"',
-    desc:'넌 일을 어렵게 만들지 않는다. 계획보다 사람, 완벽보다 결과. 주말엔 사람을 만나야 충전된다. 디자이너들이 은근히 무시하지만 세상에서 제일 많이 불려다닌다. 넌 팀의 윤활유다.',
+    desc:'당신은 일을 어렵게 만들지 않습니다. 계획보다 사람, 완벽보다 결과. 주말엔 사람을 만나야 충전됩니다. 디자이너들이 은근히 무시하지만 세상에서 제일 많이 불려다닙니다. 당신은 팀의 윤활유입니다.',
     match:'피그마 (같이 하면 뭐든 된다) / 티격태격: 포토샵 ("레이어가 왜 300개예요?")',
     mission:'포토샵에게 "현업에서 포토샵 아직 써요?" 물어보기' },
   pen:{ name:'종이와 펜', en:'PAPER & PEN', code:'PP', tag:'원조',
     quote:'"배터리 없어도 되는데"',
-    desc:'넌 모든 툴의 스승. 생각이 먼저고 말은 나중, 혼자 걸으며 충전한다. 유행은 지켜보고 본질만 남긴다. 다만 그 스케치를 남이 알아보는 건 별개 문제다.',
+    desc:'당신은 모든 툴의 스승입니다. 생각이 먼저고 말은 나중, 혼자 걸으며 충전합니다. 유행은 지켜보고 본질만 남깁니다. 다만 그 스케치를 남이 알아보는 건 별개 문제입니다.',
     match:'포토샵 (서로 알아본다) / 티격태격: AI ("그게 디자인이야?")',
     mission:'AI에게 "툴 하나만 추천해주세요" 물어보기' }
 };
@@ -178,7 +177,7 @@ const Q = [
    ['늦더라도 고친다','pen'],
    ['친구한테 "이거 괜찮아?" 물어보고 정한다','figma']]},
  {cat:'성격', t:'친구들과 여행 계획을 짤 때 나는', o:[
-   ['공유 문서 파서 일정표부터 만든다','figma'],
+   ['일정표 만들어서 단톡에 올린다','figma'],
    ['일단 가서 정하자, 다 어떻게든 된다','canva'],
    ['늘 가던 데, 늘 하던 대로가 편하다','ps']]},
  {cat:'일하는 방식', t:'쓰던 툴에 "새 기능 업데이트" 알림이 떴다', o:[
